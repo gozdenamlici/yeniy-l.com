@@ -1,0 +1,1073 @@
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2027 Yeni Yıl Deneyimi</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Playfair Display & Inter (Türkçe destekli) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,700;0,800;1,500&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['"Inter"', 'sans-serif'],
+                    },
+                    colors: {
+                        midnight: '#060c1a',
+                        navy: '#0b152d',
+                        gold: '#e5c158',
+                        'gold-light': '#f7e199',
+                        emerald: {
+                            400: '#34d399',
+                            500: '#10b981',
+                            600: '#059669',
+                            700: '#047857',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Zengin Gece Mavisi Arka Plan */
+        body {
+            background: radial-gradient(circle at 50% 0%, #162447 0%, #0b152d 42%, #050a14 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            color: #f8fafc;
+        }
+
+        /* Glassmorphism Kart */
+        .glass-card {
+            background: rgba(15, 25, 50, 0.58);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(229, 193, 88, 0.22);
+            box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+        }
+
+        .glass-card-hover {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .glass-card-hover:hover {
+            border-color: rgba(229, 193, 88, 0.48);
+            transform: translateY(-3px);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.65), 0 0 24px rgba(229, 193, 88, 0.14);
+        }
+
+        /* Sabit Üst Menü (Sticky Glassmorphism Navbar) */
+        .glass-nav {
+            background: rgba(6, 12, 26, 0.72);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border-bottom: 1px solid rgba(229, 193, 88, 0.18);
+        }
+
+        /* Altın Yazı Gradyanı */
+        .text-gold-gradient {
+            background: linear-gradient(135deg, #fff5d6 0%, #e5c158 50%, #c89b3c 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Kutlama Butonu */
+        .btn-celebrate {
+            background: linear-gradient(135deg, #e5c158 0%, #d4a634 100%);
+            color: #060c1a;
+            box-shadow: 0 8px 28px rgba(229, 193, 88, 0.35);
+            transition: all 0.3s ease;
+        }
+        .btn-celebrate:hover {
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 12px 34px rgba(229, 193, 88, 0.55);
+        }
+        .btn-celebrate:active {
+            transform: translateY(0) scale(0.98);
+        }
+
+        /* Animasyonlar */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-7px); }
+        }
+        .animate-float {
+            animation: float 4s ease-in-out infinite;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(14px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .animate-fade-in-up {
+            animation: fadeInUp 0.4s ease-out forwards;
+        }
+
+        /* Canvas Katmanları */
+        #snowCanvas, #celebrationCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+        #snowCanvas { z-index: 1; }
+        #celebrationCanvas { z-index: 60; }
+
+        /* Bölüm Kaydırma Boşluğu (Sticky Nav için) */
+        section[id] {
+            scroll-margin-top: 88px;
+        }
+
+        /* Özel Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #060c1a; }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(229, 193, 88, 0.32);
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(229, 193, 88, 0.55); }
+
+        /* Tebrik Kartı Temaları */
+        .card-theme-midnight {
+            background: linear-gradient(135deg, #0b152d 0%, #162447 55%, #060c1a 100%);
+            border: 2px solid rgba(229, 193, 88, 0.65);
+            color: #f8fafc;
+        }
+        .card-theme-emerald {
+            background: linear-gradient(135deg, #022c22 0%, #064e3b 55%, #065f46 100%);
+            border: 2px solid rgba(229, 193, 88, 0.65);
+            color: #ecfdf5;
+        }
+        .card-theme-burgundy {
+            background: linear-gradient(135deg, #3b0712 0%, #5c1020 55%, #2a040c 100%);
+            border: 2px solid rgba(247, 225, 153, 0.65);
+            color: #fff1f2;
+        }
+        .card-theme-gold {
+            background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 50%, #fde68a 100%);
+            border: 2px solid #b45309;
+            color: #1e293b;
+        }
+
+        /* Toast Bildirimi */
+        #toast {
+            transition: transform 0.3s ease, opacity 0.3s ease;
+        }
+
+        /* Yazdırma (Print) Ayarları - Sadece Tebrik Kartını Yazdır */
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            #greetingCardPreview, #greetingCardPreview * {
+                visibility: visible;
+            }
+            #greetingCardPreview {
+                position: fixed;
+                left: 50%;
+                top: 50%;
+                transform: translate(-50%, -50%);
+                width: 90vw;
+                max-width: 680px;
+                box-shadow: none !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-gold/30 selection:text-gold-light">
+
+    <!-- Arka Plan Kar Yağışı Canvas -->
+    <canvas id="snowCanvas"></canvas>
+
+    <!-- Havai Fişek & Konfeti Canvas -->
+    <canvas id="celebrationCanvas"></canvas>
+
+    <!-- Dekoratif Parlayan Işıklar -->
+    <div class="fixed top-[-12%] left-[-8%] w-96 h-96 bg-emerald-500/12 rounded-full blur-[130px] pointer-events-none z-0"></div>
+    <div class="fixed top-[40%] right-[-10%] w-[480px] h-[480px] bg-gold/10 rounded-full blur-[140px] pointer-events-none z-0"></div>
+    <div class="fixed bottom-[-10%] left-[20%] w-[420px] h-[420px] bg-emerald-600/10 rounded-full blur-[140px] pointer-events-none z-0"></div>
+
+    <!-- Sabit Üst Navigasyon Barı -->
+    <header class="glass-nav sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20">
+                <!-- Logo -->
+                <a href="#ana-sayfa" class="flex items-center gap-2.5 group">
+                    <span class="text-2xl transition-transform group-hover:rotate-12">✨</span>
+                    <div class="flex flex-col leading-none">
+                        <span class="font-serif text-lg sm:text-xl font-bold text-gold-gradient">2027</span>
+                        <span class="text-[10px] sm:text-xs uppercase tracking-[0.2em] text-slate-300">Yeni Yıl Deneyimi</span>
+                    </div>
+                </a>
+
+                <!-- Masaüstü Menü -->
+                <nav class="hidden md:flex items-center gap-1 lg:gap-2">
+                    <a href="#ana-sayfa" class="nav-link px-3 lg:px-4 py-2 rounded-xl text-sm font-medium text-slate-200 hover:text-gold-light hover:bg-white/5 transition-all">Ana Sayfa</a>
+                    <a href="#dilek-kavanozu" class="nav-link px-3 lg:px-4 py-2 rounded-xl text-sm font-medium text-slate-200 hover:text-gold-light hover:bg-white/5 transition-all">Dilek Kavanozu</a>
+                    <a href="#hedeflerim" class="nav-link px-3 lg:px-4 py-2 rounded-xl text-sm font-medium text-slate-200 hover:text-gold-light hover:bg-white/5 transition-all">2027 Hedeflerim</a>
+                    <a href="#surpriz-zarf" class="nav-link px-3 lg:px-4 py-2 rounded-xl text-sm font-medium text-slate-200 hover:text-gold-light hover:bg-white/5 transition-all">Sürpriz Zarf</a>
+                    <a href="#tebrik-karti" class="nav-link px-3 lg:px-4 py-2 rounded-xl text-sm font-medium text-gold-light bg-gold/10 border border-gold/25 hover:bg-gold/20 transition-all">Tebrik Kartı</a>
+                </nav>
+
+                <!-- Mobil Hamburger Butonu -->
+                <button id="mobileMenuBtn" type="button" aria-label="Menüyü Aç/Kapat" class="md:hidden p-2 rounded-xl text-slate-200 hover:bg-white/10 focus:outline-none cursor-pointer">
+                    <svg id="menuIconOpen" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                    <svg id="menuIconClose" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobil Menü Paneli -->
+        <div id="mobileMenu" class="hidden md:hidden border-t border-white/10 bg-midnight/95 backdrop-blur-xl">
+            <nav class="px-4 py-3 space-y-1">
+                <a href="#ana-sayfa" class="mobile-nav-link block px-4 py-3 rounded-xl text-sm font-medium text-slate-200 hover:bg-white/5 hover:text-gold-light">🏠 Ana Sayfa</a>
+                <a href="#dilek-kavanozu" class="mobile-nav-link block px-4 py-3 rounded-xl text-sm font-medium text-slate-200 hover:bg-white/5 hover:text-gold-light">🫙 Dilek Kavanozu</a>
+                <a href="#hedeflerim" class="mobile-nav-link block px-4 py-3 rounded-xl text-sm font-medium text-slate-200 hover:bg-white/5 hover:text-gold-light">🎯 2027 Hedeflerim</a>
+                <a href="#surpriz-zarf" class="mobile-nav-link block px-4 py-3 rounded-xl text-sm font-medium text-slate-200 hover:bg-white/5 hover:text-gold-light">✉️ Sürpriz Zarf</a>
+                <a href="#tebrik-karti" class="mobile-nav-link block px-4 py-3 rounded-xl text-sm font-medium text-gold-light bg-gold/10 border border-gold/25">💌 Tebrik Kartı</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Ana İçerik -->
+    <main class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-24 sm:space-y-32">
+
+        <!-- 1. BÖLÜM: ANA SAYFA (Hero & Canlı Geri Sayım) -->
+        <section id="ana-sayfa" class="text-center space-y-10 pt-4 sm:pt-8">
+            <div class="space-y-5">
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/5 border border-gold/30 text-gold-light text-xs sm:text-sm font-medium tracking-wider uppercase">
+                    <span>🎄</span>
+                    <span>Yeni Bir Başlangıç</span>
+                    <span>✨</span>
+                </div>
+
+                <h1 class="font-serif text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight">
+                    <span class="text-gold-gradient">2027</span> Yeni Yıl Deneyimi
+                </h1>
+
+                <p class="max-w-2xl mx-auto text-slate-300 text-sm sm:text-base lg:text-lg font-light leading-relaxed">
+                    Geçmişin güzel anılarını sakla, geleceğin hayallerini büyüt. Geri sayımı takip et, dileklerini kavanoza bırak, hedeflerini belirle ve sevdiklerine özel bir tebrik kartı hazırla.
+                </p>
+            </div>
+
+            <!-- Canlı Geri Sayım Sayacı -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 max-w-4xl mx-auto">
+                <div class="glass-card glass-card-hover rounded-3xl p-6 sm:p-8 text-center">
+                    <div id="days" class="font-serif text-4xl sm:text-6xl font-bold text-gold-gradient tabular-nums">00</div>
+                    <div class="mt-2 text-xs sm:text-sm uppercase tracking-[0.2em] text-slate-300 font-medium">Gün</div>
+                </div>
+                <div class="glass-card glass-card-hover rounded-3xl p-6 sm:p-8 text-center">
+                    <div id="hours" class="font-serif text-4xl sm:text-6xl font-bold text-gold-gradient tabular-nums">00</div>
+                    <div class="mt-2 text-xs sm:text-sm uppercase tracking-[0.2em] text-slate-300 font-medium">Saat</div>
+                </div>
+                <div class="glass-card glass-card-hover rounded-3xl p-6 sm:p-8 text-center">
+                    <div id="minutes" class="font-serif text-4xl sm:text-6xl font-bold text-gold-gradient tabular-nums">00</div>
+                    <div class="mt-2 text-xs sm:text-sm uppercase tracking-[0.2em] text-slate-300 font-medium">Dakika</div>
+                </div>
+                <div class="glass-card glass-card-hover rounded-3xl p-6 sm:p-8 text-center">
+                    <div id="seconds" class="font-serif text-4xl sm:text-6xl font-bold text-emerald-400 tabular-nums">00</div>
+                    <div class="mt-2 text-xs sm:text-sm uppercase tracking-[0.2em] text-slate-300 font-medium">Saniye</div>
+                </div>
+            </div>
+
+            <!-- Aksiyon Butonları -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <button id="celebrateBtn" type="button" class="btn-celebrate w-full sm:w-auto px-8 py-4 rounded-full font-semibold text-sm sm:text-base flex items-center justify-center gap-2.5 cursor-pointer">
+                    <span class="text-lg">🎆</span>
+                    <span>Kutlamayı Başlat</span>
+                </button>
+                <a href="#dilek-kavanozu" class="w-full sm:w-auto px-8 py-4 rounded-full bg-white/5 hover:bg-white/10 border border-white/15 text-white font-medium text-sm sm:text-base transition-all flex items-center justify-center gap-2">
+                    <span>🫙</span>
+                    <span>Dilek Bırak</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- 2. BÖLÜM: DİLEK KAVANOZU -->
+        <section id="dilek-kavanozu" class="space-y-8">
+            <div class="text-center space-y-2">
+                <span class="text-xs uppercase tracking-[0.25em] text-emerald-400 font-semibold">Hayallerini Sakla</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-gold-gradient">2027 Dilek Kavanozu</h2>
+                <p class="text-slate-300 text-sm sm:text-base max-w-xl mx-auto">
+                    Yeni yıldan beklentilerini yaz, kategorisini seç ve kavanoza ekle. Tüm dileklerin tarayıcında güvenle saklanır.
+                </p>
+            </div>
+
+            <!-- Dilek Ekleme Formu -->
+            <div class="glass-card rounded-3xl p-5 sm:p-8 max-w-3xl mx-auto">
+                <form id="wishForm" class="space-y-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <div class="sm:col-span-2">
+                            <label for="wishInput" class="sr-only">Dileğin</label>
+                            <input
+                                type="text"
+                                id="wishInput"
+                                placeholder="2027'de gerçekleştirmek istediğin dileğini yaz..."
+                                maxlength="150"
+                                required
+                                class="w-full px-4 py-3.5 rounded-2xl bg-midnight/70 border border-white/15 focus:border-gold/60 focus:ring-2 focus:ring-gold/20 outline-none text-white placeholder-slate-400 text-sm transition-all"
+                            >
+                        </div>
+                        <div>
+                            <label for="wishCategory" class="sr-only">Kategori</label>
+                            <select
+                                id="wishCategory"
+                                class="w-full px-4 py-3.5 rounded-2xl bg-midnight/70 border border-white/15 focus:border-gold/60 focus:ring-2 focus:ring-gold/20 outline-none text-white text-sm transition-all cursor-pointer"
+                            >
+                                <option value="Kariyer">💼 Kariyer</option>
+                                <option value="Sağlık">🌿 Sağlık</option>
+                                <option value="Seyahat">✈️ Seyahat</option>
+                                <option value="Kişisel">✨ Kişisel</option>
+                                <option value="Aile">💛 Aile</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-between gap-3 pt-1">
+                        <span id="wishCountInfo" class="text-xs text-slate-400">Kavanozda 0 dilek var</span>
+                        <button
+                            type="submit"
+                            class="w-full sm:w-auto px-6 py-3 rounded-2xl bg-gold/90 hover:bg-gold text-midnight font-semibold text-sm transition-all shadow-lg shadow-gold/20 cursor-pointer flex items-center justify-center gap-2"
+                        >
+                            <span>➕</span>
+                            <span>Kavanoza Ekle</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Filtreleme Sekmeleri -->
+            <div class="flex flex-wrap items-center justify-center gap-2" id="filterButtons">
+                <button data-filter="Tümü" class="filter-btn px-4 py-1.5 rounded-full text-xs font-medium bg-gold text-midnight transition-all cursor-pointer">Tümü</button>
+                <button data-filter="Kariyer" class="filter-btn px-4 py-1.5 rounded-full text-xs font-medium bg-white/5 hover:bg-white/10 text-slate-200 border border-white/10 transition-all cursor-pointer">💼 Kariyer</button>
+                <button data-filter="Sağlık" class="filter-btn px-4 py-1.5 rounded-full text-xs font-medium bg-white/5 hover:bg-white/10 text-slate-200 border border-white/10 transition-all cursor-pointer">🌿 Sağlık</button>
+                <button data-filter="Seyahat" class="filter-btn px-4 py-1.5 rounded-full text-xs font-medium bg-white/5 hover:bg-white/10 text-slate-200 border border-white/10 transition-all cursor-pointer">✈️ Seyahat</button>
+                <button data-filter="Kişisel" class="filter-btn px-4 py-1.5 rounded-full text-xs font-medium bg-white/5 hover:bg-white/10 text-slate-200 border border-white/10 transition-all cursor-pointer">✨ Kişisel</button>
+                <button data-filter="Aile" class="filter-btn px-4 py-1.5 rounded-full text-xs font-medium bg-white/5 hover:bg-white/10 text-slate-200 border border-white/10 transition-all cursor-pointer">💛 Aile</button>
+            </div>
+
+            <!-- Dilek Kartları -->
+            <div id="wishList" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+
+            <!-- Boş Durum -->
+            <div id="emptyWishState" class="hidden text-center py-12 glass-card rounded-3xl max-w-md mx-auto">
+                <div class="text-4xl mb-3">🫙</div>
+                <p class="text-slate-300 text-sm">Bu kategoride henüz bir dilek yok.<br>İlk dileğini ekleyerek kavanozu doldurmaya başla!</p>
+            </div>
+        </section>
+
+        <!-- 3. BÖLÜM: 2027 HEDEFLERİM (Checklist & İlerleme Çubuğu) -->
+        <section id="hedeflerim" class="space-y-8">
+            <div class="text-center space-y-2">
+                <span class="text-xs uppercase tracking-[0.25em] text-emerald-400 font-semibold">Adım Adım Başarı</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-gold-gradient">2027 Hedeflerim</h2>
+                <p class="text-slate-300 text-sm sm:text-base max-w-xl mx-auto">
+                    Yeni yıl kararlarını listele, tamamladıkça işaretle ve ilerlemeni anlık olarak takip et.
+                </p>
+            </div>
+
+            <div class="glass-card rounded-3xl p-6 sm:p-8 max-w-3xl mx-auto space-y-6">
+                <!-- İlerleme Çubuğu -->
+                <div class="space-y-2">
+                    <div class="flex items-center justify-between text-sm">
+                        <span class="font-medium text-slate-200">Genel İlerleme</span>
+                        <span id="goalProgressText" class="font-semibold text-gold-light">0% (0/0)</span>
+                    </div>
+                    <div class="w-full h-3.5 bg-midnight/80 rounded-full overflow-hidden border border-white/10">
+                        <div id="goalProgressBar" class="h-full bg-gradient-to-r from-emerald-500 via-emerald-400 to-gold rounded-full transition-all duration-500" style="width: 0%"></div>
+                    </div>
+                </div>
+
+                <!-- Hedef Ekleme Formu -->
+                <form id="goalForm" class="flex flex-col sm:flex-row gap-3">
+                    <input
+                        type="text"
+                        id="goalInput"
+                        placeholder="Yeni bir 2027 hedefi ekle..."
+                        maxlength="100"
+                        required
+                        class="flex-1 px-4 py-3 rounded-2xl bg-midnight/70 border border-white/15 focus:border-emerald-400/60 focus:ring-2 focus:ring-emerald-400/20 outline-none text-white placeholder-slate-400 text-sm transition-all"
+                    >
+                    <button
+                        type="submit"
+                        class="px-6 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm transition-all shadow-lg shadow-emerald-900/40 cursor-pointer flex items-center justify-center gap-2"
+                    >
+                        <span>🎯</span>
+                        <span>Hedef Ekle</span>
+                    </button>
+                </form>
+
+                <!-- Hedef Listesi -->
+                <ul id="goalList" class="space-y-3"></ul>
+            </div>
+        </section>
+
+        <!-- 4. BÖLÜM: SÜRPRİZ ZARF -->
+        <section id="surpriz-zarf" class="max-w-3xl mx-auto">
+            <div class="glass-card rounded-3xl p-8 sm:p-12 text-center space-y-6 relative overflow-hidden">
+                <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gold/10 border border-gold/30 text-3xl animate-float">
+                    ✉️
+                </div>
+
+                <div class="space-y-2">
+                    <span class="text-xs uppercase tracking-[0.25em] text-emerald-400 font-semibold">İlham & Cesaret</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white">Sürpriz Zarf</h2>
+                    <p class="text-slate-300 text-sm sm:text-base max-w-md mx-auto">
+                        Zarfı aç ve 2027 yılının senin için sakladığı ilham verici sözü ve mini meydan okumayı keşfet.
+                    </p>
+                </div>
+
+                <div id="messageBox" class="hidden max-w-xl mx-auto bg-white/5 border border-gold/30 rounded-2xl p-6 space-y-4 animate-fade-in-up">
+                    <p id="luckyMessage" class="font-serif italic text-lg sm:text-xl text-gold-light leading-relaxed"></p>
+                    <div class="pt-3 border-t border-white/10">
+                        <span class="text-xs uppercase tracking-widest text-emerald-400 font-semibold">2027 Mini Meydan Okuması</span>
+                        <p id="luckyGoal" class="text-sm text-slate-200 mt-1.5"></p>
+                    </div>
+                </div>
+
+                <div>
+                    <button id="openEnvelopeBtn" type="button" class="px-7 py-3.5 rounded-full bg-emerald-600/90 hover:bg-emerald-500 border border-emerald-400/40 text-white font-semibold text-sm transition-all duration-300 shadow-lg shadow-emerald-900/40 cursor-pointer flex items-center gap-2 mx-auto">
+                        <span>✨</span>
+                        <span id="envelopeBtnText">Zarfı Aç</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. BÖLÜM: TEBRİK KARTI OLUŞTURUCU -->
+        <section id="tebrik-karti" class="space-y-8">
+            <div class="text-center space-y-2">
+                <span class="text-xs uppercase tracking-[0.25em] text-emerald-400 font-semibold">Sevdiklerini Mutlu Et</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-gold-gradient">Tebrik Kartı Oluşturucu</h2>
+                <p class="text-slate-300 text-sm sm:text-base max-w-xl mx-auto">
+                    Kendi yeni yıl kartını tasarla, renk temasını seç, canlı olarak önizle ve metni kopyala veya yazdır.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+                <!-- Sol: Kart Düzenleme Formu -->
+                <div class="glass-card rounded-3xl p-6 sm:p-8 space-y-5">
+                    <h3 class="font-serif text-xl font-bold text-white">Kart Bilgileri</h3>
+
+                    <div class="space-y-4">
+                        <div>
+                            <label for="cardRecipient" class="block text-xs font-medium text-slate-300 mb-1.5">Alıcı Adı</label>
+                            <input
+                                type="text"
+                                id="cardRecipient"
+                                value="Sevgili Dostum"
+                                maxlength="50"
+                                class="w-full px-4 py-3 rounded-2xl bg-midnight/70 border border-white/15 focus:border-gold/60 outline-none text-white text-sm transition-all"
+                            >
+                        </div>
+
+                        <div>
+                            <label for="cardMessage" class="block text-xs font-medium text-slate-300 mb-1.5">Yeni Yıl Mesajın</label>
+                            <textarea
+                                id="cardMessage"
+                                rows="4"
+                                maxlength="280"
+                                class="w-full px-4 py-3 rounded-2xl bg-midnight/70 border border-white/15 focus:border-gold/60 outline-none text-white text-sm transition-all resize-none"
+                            >2027 yılı sana sağlık, huzur, bereket ve kalbinden geçen tüm güzellikleri getirsin. Birlikte nice mutlu, umut dolu yıllara!</textarea>
+                        </div>
+
+                        <div>
+                            <label for="cardSender" class="block text-xs font-medium text-slate-300 mb-1.5">Gönderen Adı</label>
+                            <input
+                                type="text"
+                                id="cardSender"
+                                value="En İçten Dileklerimle"
+                                maxlength="50"
+                                class="w-full px-4 py-3 rounded-2xl bg-midnight/70 border border-white/15 focus:border-gold/60 outline-none text-white text-sm transition-all"
+                            >
+                        </div>
+
+                        <div>
+                            <span class="block text-xs font-medium text-slate-300 mb-2">Kart Teması</span>
+                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5" id="themeSelector">
+                                <button type="button" data-theme="card-theme-midnight" class="theme-btn px-3 py-2.5 rounded-xl text-xs font-medium bg-[#0b152d] border-2 border-gold text-white cursor-pointer">Gece Mavisi</button>
+                                <button type="button" data-theme="card-theme-emerald" class="theme-btn px-3 py-2.5 rounded-xl text-xs font-medium bg-[#064e3b] border border-white/20 text-white cursor-pointer">Zümrüt</button>
+                                <button type="button" data-theme="card-theme-burgundy" class="theme-btn px-3 py-2.5 rounded-xl text-xs font-medium bg-[#5c1020] border border-white/20 text-white cursor-pointer">Bordo</button>
+                                <button type="button" data-theme="card-theme-gold" class="theme-btn px-3 py-2.5 rounded-xl text-xs font-medium bg-[#fef3c7] border border-white/20 text-slate-900 cursor-pointer">Altın Krem</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Aksiyon Butonları -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+                        <button id="copyCardBtn" type="button" class="px-5 py-3 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/20 text-white font-medium text-sm transition-all cursor-pointer flex items-center justify-center gap-2">
+                            <span>📋</span>
+                            <span>Mesajı Kopyala</span>
+                        </button>
+                        <button id="printCardBtn" type="button" class="px-5 py-3 rounded-2xl bg-gold/90 hover:bg-gold text-midnight font-semibold text-sm transition-all cursor-pointer flex items-center justify-center gap-2 shadow-lg shadow-gold/20">
+                            <span>🖨️</span>
+                            <span>Yazdır / PDF Kaydet</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Sağ: Canlı Kart Önizlemesi -->
+                <div class="flex flex-col items-center justify-center">
+                    <div id="greetingCardPreview" class="card-theme-midnight w-full rounded-3xl p-8 sm:p-10 shadow-2xl relative overflow-hidden min-h-[340px] flex flex-col justify-between text-center transition-all duration-300">
+                        <div class="text-xs uppercase tracking-[0.3em] opacity-80 font-medium">✨ Mutlu Yıllar 2027 ✨</div>
+
+                        <div class="space-y-4 my-6">
+                            <h4 id="previewRecipient" class="font-serif text-2xl sm:text-3xl font-bold">Sevgili Dostum,</h4>
+                            <p id="previewMessage" class="text-sm sm:text-base leading-relaxed opacity-90 italic font-serif max-w-md mx-auto">
+                                2027 yılı sana sağlık, huzur, bereket ve kalbinden geçen tüm güzellikleri getirsin. Birlikte nice mutlu, umut dolu yıllara!
+                            </p>
+                        </div>
+
+                        <div class="space-y-1">
+                            <div class="w-16 h-px bg-current opacity-30 mx-auto mb-3"></div>
+                            <p id="previewSender" class="text-sm font-semibold tracking-wide">— En İçten Dileklerimle</p>
+                        </div>
+                    </div>
+                    <p class="text-xs text-slate-400 mt-3">Kartın canlı önizlemesi yukarıda otomatik güncellenir.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="relative z-10 border-t border-white/10 bg-midnight/60 backdrop-blur-md mt-20">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+            <div>
+                <p class="font-serif text-lg font-bold text-gold-gradient">2027 Yeni Yıl Deneyimi</p>
+                <p class="text-xs text-slate-400 mt-1">Sağlık, huzur, başarı ve bolca mutluluk dolu bir yıl dileriz.</p>
+            </div>
+            <div class="flex flex-wrap items-center justify-center gap-4 text-xs text-slate-300">
+                <a href="#ana-sayfa" class="hover:text-gold-light transition-colors">Ana Sayfa</a>
+                <a href="#dilek-kavanozu" class="hover:text-gold-light transition-colors">Dilek Kavanozu</a>
+                <a href="#hedeflerim" class="hover:text-gold-light transition-colors">Hedeflerim</a>
+                <a href="#tebrik-karti" class="hover:text-gold-light transition-colors">Tebrik Kartı</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Bildirimi -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 translate-y-20 opacity-0 pointer-events-none">
+        <div class="glass-card px-5 py-3 rounded-2xl border border-gold/40 flex items-center gap-2.5 text-sm text-white shadow-2xl">
+            <span id="toastIcon">✨</span>
+            <span id="toastText">İşlem başarılı!</span>
+        </div>
+    </div>
+
+    <script>
+        // --- 1. YARDIMCI BİLDİRİM (TOAST) ---
+        const toastEl = document.getElementById('toast');
+        const toastText = document.getElementById('toastText');
+        const toastIcon = document.getElementById('toastIcon');
+        let toastTimeout;
+
+        function showToast(message, icon = '✨') {
+            toastText.textContent = message;
+            toastIcon.textContent = icon;
+            toastEl.classList.remove('translate-y-20', 'opacity-0');
+            toastEl.classList.add('translate-y-0', 'opacity-100');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toastEl.classList.add('translate-y-20', 'opacity-0');
+                toastEl.classList.remove('translate-y-0', 'opacity-100');
+            }, 2600);
+        }
+
+        // --- 2. MOBİL MENÜ KONTROLÜ ---
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const menuIconOpen = document.getElementById('menuIconOpen');
+        const menuIconClose = document.getElementById('menuIconClose');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            menuIconOpen.classList.toggle('hidden');
+            menuIconClose.classList.toggle('hidden');
+        });
+
+        document.querySelectorAll('.mobile-nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                menuIconOpen.classList.remove('hidden');
+                menuIconClose.classList.add('hidden');
+            });
+        });
+
+        // --- 3. CANLI GERİ SAYIM (1 Ocak 2027 00:00:00) ---
+        const targetDate = new Date('2027-01-01T00:00:00').getTime();
+        const daysEl = document.getElementById('days');
+        const hoursEl = document.getElementById('hours');
+        const minutesEl = document.getElementById('minutes');
+        const secondsEl = document.getElementById('seconds');
+        let celebrationTriggeredOnZero = false;
+
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const distance = targetDate - now;
+
+            if (distance <= 0) {
+                daysEl.textContent = '00';
+                hoursEl.textContent = '00';
+                minutesEl.textContent = '00';
+                secondsEl.textContent = '00';
+                if (!celebrationTriggeredOnZero) {
+                    celebrationTriggeredOnZero = true;
+                    triggerCelebration();
+                    showToast('Hoş geldin 2027! Mutlu Yıllar!', '🎉');
+                }
+                return;
+            }
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            daysEl.textContent = String(days).padStart(2, '0');
+            hoursEl.textContent = String(hours).padStart(2, '0');
+            minutesEl.textContent = String(minutes).padStart(2, '0');
+            secondsEl.textContent = String(seconds).padStart(2, '0');
+        }
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+
+        // --- 4. DİLEK KAVANOZU (localStorage) ---
+        const WISH_STORAGE_KEY = 'wishes_2027_v2';
+        let wishes = [];
+        let activeFilter = 'Tümü';
+
+        const categoryStyles = {
+            'Kariyer': { badge: 'bg-sky-500/15 text-sky-300 border-sky-400/30', icon: '💼' },
+            'Sağlık': { badge: 'bg-emerald-500/15 text-emerald-300 border-emerald-400/30', icon: '🌿' },
+            'Seyahat': { badge: 'bg-amber-500/15 text-amber-300 border-amber-400/30', icon: '✈️' },
+            'Kişisel': { badge: 'bg-purple-500/15 text-purple-300 border-purple-400/30', icon: '✨' },
+            'Aile': { badge: 'bg-rose-500/15 text-rose-300 border-rose-400/30', icon: '💛' }
+        };
+
+        const defaultWishes = [
+            { id: '1', text: 'Ailemle birlikte unutulmaz bir yaz tatili geçirmek.', category: 'Aile', date: '17.12.2026' },
+            { id: '2', text: 'Yeni bir yabancı dilde akıcı konuşmaya başlamak.', category: 'Kariyer', date: '17.12.2026' },
+            { id: '3', text: 'Hiç görmediğim bir ülkeyi keşfetmek.', category: 'Seyahat', date: '17.12.2026' }
+        ];
+
+        function loadWishes() {
+            try {
+                const saved = localStorage.getItem(WISH_STORAGE_KEY);
+                wishes = saved ? JSON.parse(saved) : defaultWishes;
+            } catch (e) { wishes = defaultWishes; }
+        }
+        function saveWishes() {
+            try { localStorage.setItem(WISH_STORAGE_KEY, JSON.stringify(wishes)); } catch (e) {}
+        }
+
+        const wishListEl = document.getElementById('wishList');
+        const emptyWishStateEl = document.getElementById('emptyWishState');
+        const wishCountInfo = document.getElementById('wishCountInfo');
+
+        function renderWishes() {
+            wishCountInfo.textContent = `Kavanozda ${wishes.length} dilek var`;
+            const filtered = activeFilter === 'Tümü' ? wishes : wishes.filter(w => w.category === activeFilter);
+            wishListEl.innerHTML = '';
+
+            if (filtered.length === 0) {
+                emptyWishStateEl.classList.remove('hidden');
+                return;
+            }
+            emptyWishStateEl.classList.add('hidden');
+
+            filtered.forEach(wish => {
+                const style = categoryStyles[wish.category] || categoryStyles['Kişisel'];
+                const card = document.createElement('div');
+                card.className = 'glass-card glass-card-hover rounded-3xl p-5 flex flex-col justify-between gap-4 animate-fade-in-up';
+                card.innerHTML = `
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium border ${style.badge}">
+                                <span>${style.icon}</span>
+                                <span>${wish.category}</span>
+                            </span>
+                            <span class="text-[11px] text-slate-400">${wish.date}</span>
+                        </div>
+                        <p class="text-sm sm:text-base leading-relaxed text-slate-100"></p>
+                    </div>
+                    <div class="flex justify-end pt-3 border-t border-white/10">
+                        <button type="button" data-action="delete" data-id="${wish.id}" class="text-xs font-medium px-3 py-1.5 rounded-xl bg-white/5 text-slate-400 hover:bg-rose-500/20 hover:text-rose-300 transition-all cursor-pointer">
+                            🗑️ Sil
+                        </button>
+                    </div>
+                `;
+                card.querySelector('p').textContent = wish.text;
+                wishListEl.appendChild(card);
+            });
+        }
+
+        document.getElementById('wishForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const input = document.getElementById('wishInput');
+            const category = document.getElementById('wishCategory').value;
+            const text = input.value.trim();
+            if (!text) return;
+
+            wishes.unshift({
+                id: Date.now().toString(),
+                text,
+                category,
+                date: new Date().toLocaleDateString('tr-TR')
+            });
+            saveWishes();
+            renderWishes();
+            input.value = '';
+            showToast('Dileğin kavanoza eklendi!', '🫙');
+        });
+
+        wishListEl.addEventListener('click', (e) => {
+            const btn = e.target.closest('button[data-action="delete"]');
+            if (!btn) return;
+            wishes = wishes.filter(w => w.id !== btn.dataset.id);
+            saveWishes();
+            renderWishes();
+            showToast('Dilek kavanozdan silindi.', '🗑️');
+        });
+
+        document.getElementById('filterButtons').addEventListener('click', (e) => {
+            const btn = e.target.closest('.filter-btn');
+            if (!btn) return;
+            activeFilter = btn.dataset.filter;
+            document.querySelectorAll('.filter-btn').forEach(b => {
+                b.className = 'filter-btn px-4 py-1.5 rounded-full text-xs font-medium bg-white/5 hover:bg-white/10 text-slate-200 border border-white/10 transition-all cursor-pointer';
+            });
+            btn.className = 'filter-btn px-4 py-1.5 rounded-full text-xs font-medium bg-gold text-midnight transition-all cursor-pointer';
+            renderWishes();
+        });
+
+        // --- 5. 2027 HEDEFLERİM (Checklist & Progress Bar) ---
+        const GOAL_STORAGE_KEY = 'goals_2027_v1';
+        let goals = [];
+        const defaultGoals = [
+            { id: 'g1', text: 'Her ay en az 1 yeni kitap bitirmek', done: false },
+            { id: 'g2', text: 'Haftada 3 gün düzenli yürüyüş/spor yapmak', done: true },
+            { id: 'g3', text: 'Günde en az 2 litre su içme alışkanlığı kazanmak', done: false },
+            { id: 'g4', text: 'Yeni bir hobi veya yetenek edinmek', done: false }
+        ];
+
+        function loadGoals() {
+            try {
+                const saved = localStorage.getItem(GOAL_STORAGE_KEY);
+                goals = saved ? JSON.parse(saved) : defaultGoals;
+            } catch (e) { goals = defaultGoals; }
+        }
+        function saveGoals() {
+            try { localStorage.setItem(GOAL_STORAGE_KEY, JSON.stringify(goals)); } catch (e) {}
+        }
+
+        const goalListEl = document.getElementById('goalList');
+        const goalProgressBar = document.getElementById('goalProgressBar');
+        const goalProgressText = document.getElementById('goalProgressText');
+
+        function renderGoals() {
+            const total = goals.length;
+            const doneCount = goals.filter(g => g.done).length;
+            const percent = total === 0 ? 0 : Math.round((doneCount / total) * 100);
+
+            goalProgressBar.style.width = `${percent}%`;
+            goalProgressText.textContent = `${percent}% (${doneCount}/${total})`;
+            goalListEl.innerHTML = '';
+
+            if (total === 0) {
+                goalListEl.innerHTML = '<li class="text-center text-sm text-slate-400 py-4">Henüz bir hedef eklemedin.</li>';
+                return;
+            }
+
+            goals.forEach(goal => {
+                const li = document.createElement('li');
+                li.className = `flex items-center justify-between gap-3 p-3.5 rounded-2xl border transition-all ${
+                    goal.done
+                    ? 'bg-emerald-500/10 border-emerald-500/30'
+                    : 'bg-midnight/50 border-white/10 hover:border-gold/30'
+                }`;
+
+                li.innerHTML = `
+                    <label class="flex items-center gap-3 flex-1 cursor-pointer select-none">
+                        <input type="checkbox" ${goal.done ? 'checked' : ''} data-id="${goal.id}" class="goal-checkbox w-5 h-5 accent-emerald-500 rounded cursor-pointer">
+                        <span class="text-sm sm:text-base ${goal.done ? 'line-through text-slate-400' : 'text-slate-100'}"></span>
+                    </label>
+                    <button type="button" data-delete-goal="${goal.id}" class="text-xs px-2.5 py-1.5 rounded-xl text-slate-400 hover:bg-rose-500/20 hover:text-rose-300 transition-all cursor-pointer" title="Hedefi Sil">✕</button>
+                `;
+                li.querySelector('span').textContent = goal.text;
+                goalListEl.appendChild(li);
+            });
+        }
+
+        document.getElementById('goalForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const input = document.getElementById('goalInput');
+            const text = input.value.trim();
+            if (!text) return;
+            goals.unshift({ id: 'g_' + Date.now(), text, done: false });
+            saveGoals();
+            renderGoals();
+            input.value = '';
+            showToast('Yeni hedefin listeye eklendi!', '🎯');
+        });
+
+        goalListEl.addEventListener('change', (e) => {
+            if (!e.target.classList.contains('goal-checkbox')) return;
+            const target = goals.find(g => g.id === e.target.dataset.id);
+            if (target) {
+                target.done = e.target.checked;
+                saveGoals();
+                renderGoals();
+                if (target.done) showToast('Tebrikler! Bir hedefini tamamladın!', '🎉');
+            }
+        });
+
+        goalListEl.addEventListener('click', (e) => {
+            const btn = e.target.closest('button[data-delete-goal]');
+            if (!btn) return;
+            goals = goals.filter(g => g.id !== btn.dataset.deleteGoal);
+            saveGoals();
+            renderGoals();
+        });
+
+        // --- 6. SÜRPRİZ ZARF ---
+        const luckyMessages = [
+            { msg: "Bu yıl cesaretin, en büyük şansın olacak. Ertelediğin o ilk adımı attığında kapıların nasıl açıldığını göreceksin.", goal: "Bu hafta ertelediğin küçük ama önemli bir işi tamamla." },
+            { msg: "2027, kendi ritmini bulduğun ve iç huzurunu her şeyin üstünde tuttuğun bir yıl olacak.", goal: "Her gün kendine en az 15 dakika ekransız ve sessiz zaman ayır." },
+            { msg: "Beklenmedik güzel karşılaşmalar ve içten gülümsemeler yolda. Kalbini yeniliklere açık tut.", goal: "Uzun süredir konuşmadığın bir dostuna bugün sıcak bir mesaj at." },
+            { msg: "Küçük adımlar büyük mucizeler yaratır. Kendine karşı nazik ol, ilerlemeni kutlamayı unutma.", goal: "Bu ay bitirmek için seni heyecanlandıran yeni bir kitap seç." },
+            { msg: "Yeni yerler, yeni tatlar ve taze ilhamlar 2027'nin en güzel sürprizleri arasında seni bekliyor.", goal: "Yakın çevrende hiç gitmediğin bir yeri keşfetmek için plan yap." },
+            { msg: "Emeğinin karşılığını alacağın, yeteneklerinin parlayacağı bir dönem başlıyor. Kendine güven!", goal: "Ustalaşmak istediğin 1 yeni beceriyi not et ve ilk araştırmanı yap." }
+        ];
+
+        const openEnvelopeBtn = document.getElementById('openEnvelopeBtn');
+        const envelopeBtnText = document.getElementById('envelopeBtnText');
+        const messageBox = document.getElementById('messageBox');
+        const luckyMessageEl = document.getElementById('luckyMessage');
+        const luckyGoalEl = document.getElementById('luckyGoal');
+        let lastMsgIndex = -1;
+
+        openEnvelopeBtn.addEventListener('click', () => {
+            let idx;
+            do { idx = Math.floor(Math.random() * luckyMessages.length); }
+            while (idx === lastMsgIndex && luckyMessages.length > 1);
+            lastMsgIndex = idx;
+
+            messageBox.classList.remove('hidden', 'animate-fade-in-up');
+            void messageBox.offsetWidth;
+            luckyMessageEl.textContent = `"${luckyMessages[idx].msg}"`;
+            luckyGoalEl.textContent = luckyMessages[idx].goal;
+            messageBox.classList.add('animate-fade-in-up');
+            envelopeBtnText.textContent = 'Başka Bir Mesaj Seç';
+        });
+
+        // --- 7. TEBRİK KARTI OLUŞTURUCU ---
+        const cardRecipient = document.getElementById('cardRecipient');
+        const cardMessage = document.getElementById('cardMessage');
+        const cardSender = document.getElementById('cardSender');
+        const previewRecipient = document.getElementById('previewRecipient');
+        const previewMessage = document.getElementById('previewMessage');
+        const previewSender = document.getElementById('previewSender');
+        const greetingCardPreview = document.getElementById('greetingCardPreview');
+
+        function updateCardPreview() {
+            const rec = cardRecipient.value.trim() || 'Sevgili Dostum';
+            const msg = cardMessage.value.trim() || '2027 yılı sana mutluluk getirsin!';
+            const snd = cardSender.value.trim() || 'En İçten Dileklerimle';
+            previewRecipient.textContent = `${rec},`;
+            previewMessage.textContent = msg;
+            previewSender.textContent = `— ${snd}`;
+        }
+
+        [cardRecipient, cardMessage, cardSender].forEach(el => el.addEventListener('input', updateCardPreview));
+
+        document.getElementById('themeSelector').addEventListener('click', (e) => {
+            const btn = e.target.closest('.theme-btn');
+            if (!btn) return;
+            const theme = btn.dataset.theme;
+            greetingCardPreview.className = `${theme} w-full rounded-3xl p-8 sm:p-10 shadow-2xl relative overflow-hidden min-h-[340px] flex flex-col justify-between text-center transition-all duration-300`;
+
+            document.querySelectorAll('.theme-btn').forEach(b => {
+                b.classList.remove('border-2', 'border-gold');
+                b.classList.add('border', 'border-white/20');
+            });
+            btn.classList.remove('border', 'border-white/20');
+            btn.classList.add('border-2', 'border-gold');
+        });
+
+        document.getElementById('copyCardBtn').addEventListener('click', () => {
+            const textToCopy = `${previewRecipient.textContent}\n\n${previewMessage.textContent}\n\n${previewSender.textContent}\n✨ Mutlu Yıllar 2027 ✨`;
+            const tempTextarea = document.createElement('textarea');
+            tempTextarea.value = textToCopy;
+            document.body.appendChild(tempTextarea);
+            tempTextarea.select();
+            try {
+                document.execCommand('copy');
+                showToast('Tebrik mesajı panoya kopyalandı!', '📋');
+            } catch (err) {
+                showToast('Kopyalama başarısız oldu.', '⚠️');
+            }
+            document.body.removeChild(tempTextarea);
+        });
+
+        document.getElementById('printCardBtn').addEventListener('click', () => {
+            window.print();
+        });
+
+        // --- 8. KAR YAĞIŞI ANİMASYONU ---
+        const snowCanvas = document.getElementById('snowCanvas');
+        const snowCtx = snowCanvas.getContext('2d');
+        let snowflakes = [];
+
+        function resizeCanvases() {
+            snowCanvas.width = window.innerWidth;
+            snowCanvas.height = window.innerHeight;
+            celebrationCanvas.width = window.innerWidth;
+            celebrationCanvas.height = window.innerHeight;
+        }
+
+        function initSnow() {
+            snowflakes = [];
+            const count = Math.min(Math.floor(window.innerWidth / 12), 110);
+            for (let i = 0; i < count; i++) {
+                snowflakes.push({
+                    x: Math.random() * snowCanvas.width,
+                    y: Math.random() * snowCanvas.height,
+                    radius: Math.random() * 2.5 + 0.8,
+                    speed: Math.random() * 0.8 + 0.3,
+                    wind: (Math.random() - 0.5) * 0.4,
+                    opacity: Math.random() * 0.5 + 0.25
+                });
+            }
+        }
+
+        function animateSnow() {
+            snowCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
+            snowflakes.forEach(flake => {
+                snowCtx.beginPath();
+                snowCtx.arc(flake.x, flake.y, flake.radius, 0, Math.PI * 2);
+                snowCtx.fillStyle = `rgba(255, 255, 255, ${flake.opacity})`;
+                snowCtx.fill();
+
+                flake.y += flake.speed;
+                flake.x += flake.wind + Math.sin(flake.y * 0.01) * 0.2;
+
+                if (flake.y > snowCanvas.height) { flake.y = -5; flake.x = Math.random() * snowCanvas.width; }
+                if (flake.x > snowCanvas.width) flake.x = 0;
+                if (flake.x < 0) flake.x = snowCanvas.width;
+            });
+            requestAnimationFrame(animateSnow);
+        }
+
+        // --- 9. HAVAİ FİŞEK & KONFETİ ANİMASYONU ---
+        const celebrationCanvas = document.getElementById('celebrationCanvas');
+        const cCtx = celebrationCanvas.getContext('2d');
+        let particles = [];
+        let animationActive = false;
+        const palette = ['#e5c158', '#f7e199', '#10b981', '#34d399', '#f43f5e', '#38bdf8', '#ffffff'];
+
+        function createFirework(x, y) {
+            for (let i = 0; i < 45; i++) {
+                const angle = (Math.PI * 2 * i) / 45 + (Math.random() - 0.5) * 0.2;
+                const speed = Math.random() * 5 + 2;
+                particles.push({
+                    type: 'spark', x, y,
+                    vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed,
+                    alpha: 1, color: palette[Math.floor(Math.random() * palette.length)],
+                    size: Math.random() * 3 + 1.5, decay: Math.random() * 0.015 + 0.012
+                });
+            }
+        }
+
+        function createConfettiBurst() {
+            for (let i = 0; i < 80; i++) {
+                particles.push({
+                    type: 'confetti',
+                    x: Math.random() * celebrationCanvas.width, y: -10 - Math.random() * 80,
+                    vx: (Math.random() - 0.5) * 4, vy: Math.random() * 3 + 2.5,
+                    alpha: 1, color: palette[Math.floor(Math.random() * palette.length)],
+                    size: Math.random() * 7 + 4, rotation: Math.random() * 360,
+                    rotationSpeed: (Math.random() - 0.5) * 10, decay: 0.004
+                });
+            }
+        }
+
+        function animateCelebration() {
+            cCtx.clearRect(0, 0, celebrationCanvas.width, celebrationCanvas.height);
+            for (let i = particles.length - 1; i >= 0; i--) {
+                const p = particles[i];
+                if (p.type === 'spark') {
+                    p.x += p.vx; p.y += p.vy; p.vy += 0.06; p.alpha -= p.decay;
+                    cCtx.save();
+                    cCtx.globalAlpha = Math.max(0, p.alpha);
+                    cCtx.beginPath(); cCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                    cCtx.fillStyle = p.color; cCtx.fill();
+                    cCtx.restore();
+                } else {
+                    p.x += p.vx; p.y += p.vy; p.rotation += p.rotationSpeed; p.alpha -= p.decay;
+                    cCtx.save();
+                    cCtx.globalAlpha = Math.max(0, p.alpha);
+                    cCtx.translate(p.x, p.y); cCtx.rotate((p.rotation * Math.PI) / 180);
+                    cCtx.fillStyle = p.color;
+                    cCtx.fillRect(-p.size / 2, -p.size / 4, p.size, p.size / 2);
+                    cCtx.restore();
+                }
+                if (p.alpha <= 0 || p.y > celebrationCanvas.height + 20) particles.splice(i, 1);
+            }
+            if (particles.length > 0) requestAnimationFrame(animateCelebration);
+            else animationActive = false;
+        }
+
+        function triggerCelebration() {
+            createConfettiBurst();
+            for (let i = 0; i < 4; i++) {
+                setTimeout(() => {
+                    createFirework(
+                        celebrationCanvas.width * (0.2 + Math.random() * 0.6),
+                        celebrationCanvas.height * (0.15 + Math.random() * 0.35)
+                    );
+                    if (!animationActive) { animationActive = true; animateCelebration(); }
+                }, i * 320);
+            }
+            if (!animationActive) { animationActive = true; animateCelebration(); }
+        }
+
+        document.getElementById('celebrateBtn').addEventListener('click', () => {
+            triggerCelebration();
+            showToast('2027 kutlaması başladı! Mutlu yıllar!', '🎆');
+        });
+
+        // --- BAŞLATMA ---
+        window.addEventListener('resize', () => { resizeCanvases(); initSnow(); });
+        window.onload = function () {
+            resizeCanvases();
+            initSnow();
+            animateSnow();
+            loadWishes();
+            renderWishes();
+            loadGoals();
+            renderGoals();
+        };
+    </script>
+</body>
+</html>
